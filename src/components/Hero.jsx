@@ -1,18 +1,20 @@
-import a from '../assets/hero/banana1.webp'
-import b from '../assets/hero/straw.webp'
-import c from '../assets/hero/banana2.webp'
-import d from '../assets/hero/leaf1.webp'
-import e from '../assets/hero/leaf2.webp'
-import f from '../assets/hero/kiwi.webp'
-import g from '../assets/hero/apple.webp'
-import h from '../assets/hero/banana3.webp'
-import i from '../assets/hero/leaf3.webp'
-import plate from '../assets/hero/plate.webp'
+import a from '../assets/hero2/banana1.webp'
+import b from '../assets/hero2/straw.webp'
+import c from '../assets/hero2/banana2.webp'
+import d from '../assets/hero2/leaf1.webp'
+import e from '../assets/hero2/leaf2.webp'
+import f from '../assets/hero2/kiwi.webp'
+import g from '../assets/hero2/apple.webp'
+import h from '../assets/hero2/banana3.webp'
+import i from '../assets/hero2/leaf3.webp'
+import j from '../assets/hero2/leaf4.webp'
+import plate from '../assets/hero2/plate.webp'
 import './hero.css'
+import './home.css'
 
-const at = (x, y, w) => ({ left: `${x / 18.47}%`, top: `${(y - 75) / 7.77}%`, width: `${w / 18.47}%` })
+const at = (x, y, w) => ({ left: `${x / 18.46}%`, top: `${(y - 87) / 7.65}%`, width: `${w / 18.46}%` })
 // sprite, x, y, width (pixels in the reference design), bob seconds, parallax depth
-const FLOATS = [[a, 1100, 112, 100, 5.5, 14], [b, 1025, 222, 93, 6.5, 22], [c, 1112, 308, 96, 4.8, 10], [d, 990, 362, 90, 4, 18], [e, 1500, 145, 50, 3.6, 26], [f, 1545, 235, 115, 6, 16], [g, 1636, 322, 120, 5.2, 24], [h, 1495, 355, 83, 4.4, 12], [i, 1708, 445, 104, 4.2, 20]]
+const FLOATS = [[a, 1118, 118, 110, 5.5, 14], [b, 1028, 218, 102, 6.5, 22], [c, 1112, 300, 100, 4.8, 10], [d, 968, 338, 104, 4, 18], [e, 1510, 125, 48, 3.6, 26], [f, 1545, 226, 117, 6, 16], [g, 1625, 312, 131, 5.2, 24], [h, 1493, 350, 89, 4.4, 12], [i, 1705, 462, 105, 4.2, 20], [j, 778, 475, 107, 4.6, 15]]
 // leaves over the blurred corner foliage: x, y, width, angle
 const SPRIGS = [[-30, 85, 150, 70], [40, 70, 120, 110], [1735, 75, 150, 160], [1660, 60, 110, 125], [-25, 740, 170, 10], [110, 775, 130, -20]]
 const FEATURES = [['100%', 'Natural', 'M5 19C5 10 11 5 20 4c0 9-5 15-13 15M5 20c2-5 5-8 9-10'], ['Healthy', 'Snack', 'M12 20C-4 10 6-1 12 7c6-8 16 3 0 13M4 12h5l2-3 2 6 2-3h5'], ['No Added', 'Preservatives', 'M10 3h4M11 3v6l-4 8h10l-4-8V3M4 4l16 16']]
@@ -26,10 +28,11 @@ const move = (ev) => {
 
 export default function Hero({ go }) {
   return (
-    <section className="nh" onPointerMove={move}>
+    <section className="nh home" onPointerMove={move}>
       <div className="nh-stage" aria-hidden="true"><div className="nh-canvas">
         <img className="nh-plate" src={plate} alt="" />
         <span className="nh-light" />
+        <span className="home-rays" />
         {FLOATS.map(([src, x, y, w, t, z], n) => (
           <span key={n} className="nh-par" style={{ ...at(x, y, w), '--z': `${z}px` }}>
             <img className="nh-bob" src={src} alt="" style={{ animationDuration: `${t}s`, animationDelay: `${-n * 0.7}s` }} />
