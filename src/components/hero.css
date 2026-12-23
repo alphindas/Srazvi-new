@@ -1,0 +1,50 @@
+.nh{position:relative;overflow:hidden;background:#e9eccb;color:#1e4619;--mx:0;--my:0}
+.nh-stage{position:relative;overflow:hidden;aspect-ratio:1087/777}
+.nh-canvas{position:relative;width:169.9%;margin-left:-69.9%;aspect-ratio:1847/777}
+.nh-plate{position:absolute;inset:0;width:100%;height:100%;animation:nh-breathe 14s ease-in-out infinite alternate}
+.nh-light{position:absolute;inset:-20% 0 0 30%;background:radial-gradient(closest-side,#fff6c866,transparent);animation:nh-glow 7s ease-in-out infinite alternate}
+.nh-par,.nh-sprig,.nh-fall,.nh-mote{position:absolute;pointer-events:none}
+.nh-par{translate:calc(var(--mx)*var(--z)) calc(var(--my)*var(--z));transition:translate .4s ease-out}
+.nh-par img,.nh-fall img{width:100%;display:block}
+.nh-bob{animation:nh-bob ease-in-out infinite;filter:drop-shadow(0 10px 8px #3b2a0033)}
+.nh-sprig{filter:blur(1.5px);animation:nh-sway 4.5s ease-in-out infinite alternate}
+.nh-fall{top:-8%;height:108%;animation:nh-fall linear infinite}
+.nh-fall img{animation:nh-flutter ease-in-out infinite alternate}
+.nh-mote{width:5px;height:5px;border-radius:50%;background:#fff8d0;box-shadow:0 0 8px 2px #fff3b0;animation:nh-mote 8s ease-in-out infinite}
+.nh-copy{position:relative;padding:1.5rem}
+.nh h1{font:600 clamp(2.4rem,11vw,4rem)/.98 Newsreader,"Playfair Display",Georgia,serif;letter-spacing:-.015em;margin:.35em 0}
+.nh h1 em{position:relative;display:inline-block;color:#417a14}
+.nh h1 svg{position:absolute;left:35%;bottom:-.14em;width:65%;height:.2em;fill:none;stroke:#5c9422;stroke-width:5;stroke-linecap:round}
+.nh h1 path{stroke-dasharray:1;animation:nh-draw 1.4s .5s ease-out both}
+.nh-badge{display:inline-flex;gap:.7em;align-items:center;padding:.5em 1.2em .5em .6em;border-radius:99px;background:#7d9c4a2e;font-weight:500;animation:nh-nudge 5s ease-in-out infinite}
+.nh-text{font-size:1.1rem;line-height:1.55;color:#34422c}
+.nh-cta{display:flex;flex-wrap:wrap;gap:1em;margin:1.4em 0}
+.nh-cta button{padding:1em 2em;border-radius:99px;border:1.5px solid #1e4619;font-weight:600;cursor:pointer;transition:translate .25s,box-shadow .25s}
+.nh-cta button:first-child{background:#1e4619;color:#fff}
+.nh-cta button:hover{translate:0 -3px;box-shadow:0 8px 18px #1e461940}
+.nh-cta span{display:inline-block;margin-left:.5em;animation:nh-arrow 1.6s ease-in-out infinite}
+.nh ul{display:flex;font-weight:600;font-size:.85rem;line-height:1.25}
+.nh li{display:flex;gap:.7em;align-items:center;padding:0 1.2em;border-left:1px solid #1e461944}
+.nh li:first-child{border:0;padding-left:0}
+.nh li svg{width:2.2em;height:2.2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:nh-sway 3s ease-in-out infinite alternate;--r:0deg}
+@media(min-width:900px){
+.nh{container-type:inline-size;aspect-ratio:1847/777}
+.nh-stage{position:absolute;inset:0;aspect-ratio:auto}
+.nh-canvas{width:100%;margin:0}
+.nh-copy{padding:4.7cqw 0 0 11.15cqw}
+.nh h1{font-size:5.7cqw;margin:.28em 0 .34em}
+.nh-badge,.nh-cta{font-size:.92cqw}
+.nh-text{font-size:1.36cqw}
+.nh ul{font-size:.92cqw}
+}
+@keyframes nh-breathe{to{scale:1.015}}
+@keyframes nh-glow{from{opacity:.4}to{opacity:1;translate:3% 2%}}
+@keyframes nh-bob{50%{translate:0 -14%;rotate:9deg}}
+@keyframes nh-sway{from{rotate:calc(var(--r) - 6deg)}to{rotate:calc(var(--r) + 7deg)}}
+@keyframes nh-fall{0%{transform:translate(0,0);opacity:0}8%,85%{opacity:.95}50%{transform:translate(-500%,50%)}100%{transform:translate(-350%,100%);opacity:0}}
+@keyframes nh-flutter{from{transform:rotate(-40deg) rotateY(0)}to{transform:rotate(50deg) rotateY(65deg)}}
+@keyframes nh-mote{0%,100%{opacity:0;translate:0 0}50%{opacity:.8;translate:-30px -40px}}
+@keyframes nh-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nh-nudge{50%{translate:6px -3px}}
+@keyframes nh-arrow{50%{translate:5px 0}}
+@media(prefers-reduced-motion:reduce){.nh *{animation:none!important;transition:none!important}.nh-fall,.nh-mote{display:none}}

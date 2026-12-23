@@ -1,0 +1,12 @@
+.gift .nh-stage{aspect-ratio:1236/768}
+.gift .nh-canvas{width:148.5%;margin-left:-48.5%;aspect-ratio:1836/768}
+.gift h1 em{font-size:1.72em;line-height:1}
+.gift-sheen{position:absolute;left:45%;top:55%;width:38%;height:32%;background:linear-gradient(105deg,transparent 40%,#fff3c055 50%,transparent 60%) no-repeat;background-size:300% 100%;mix-blend-mode:overlay;animation:gift-sheen 5s ease-in-out infinite}
+@keyframes gift-sheen{from{background-position:120% 0}to{background-position:-20% 0}}
+@media(min-width:900px){
+.nh.gift{aspect-ratio:1836/768}
+.gift .nh-stage{aspect-ratio:auto}
+.gift .nh-canvas{width:100%;margin:0}
+.gift .nh-copy{padding:4.8cqw 0 0 7cqw}
+.gift h1{font-size:4.2cqw}
+}

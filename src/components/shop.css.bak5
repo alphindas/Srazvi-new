@@ -1,0 +1,24 @@
+.sh{position:relative;overflow:hidden;background:#dcebc4;color:#2c5a1c}
+.sh-stage{position:relative;overflow:hidden;aspect-ratio:1000/900}
+.sh-canvas{position:relative;width:160%;margin-left:-60%;aspect-ratio:16/9}
+.sh-plate{position:absolute;inset:0;width:100%;height:100%}
+.sh-behind{position:absolute;inset:0;clip-path:polygon(0 0,62.7% 0,62.7% 32.4%,59.4% 33%,58.7% 35.3%,55.3% 35.3%,54.7% 36.3%,0 35.8%)}
+.sh-packet{position:absolute;left:46%;top:10.89%;width:16.75%;transform-origin:93% 88%;animation:sh-tip 2.7s ease-in-out infinite alternate}
+.sh-chip{position:absolute;width:3.8%;translate:-50% -50%;opacity:0;animation:sh-pour 2.7s linear infinite;filter:drop-shadow(0 4px 3px #3b2a0040)}
+.sh-copy{position:relative;padding:1.5rem;text-align:center}
+.sh h1{font:600 clamp(2.2rem,9vw,3.4rem)/1.2 "Dancing Script",cursive}
+.sh ul{display:flex;justify-content:center;gap:1.2em;margin-top:1.2em;font-weight:600;font-size:.8rem;line-height:1.3}
+.sh li{display:flex;flex-direction:column;align-items:center}
+.sh li svg{width:3.4em;height:3.4em;margin-bottom:.6em;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .4s,scale .4s}
+.sh li:hover svg{rotate:12deg;scale:1.12}
+@media(min-width:900px){
+.sh{container-type:inline-size;aspect-ratio:1600/820}
+.sh-stage{position:absolute;inset:0;aspect-ratio:auto}
+.sh-canvas{width:100%;margin:-2.5% 0 0}
+.sh-copy{position:absolute;left:3.4cqw;top:19cqw;width:40cqw;padding:0}
+.sh h1{font-size:3.7cqw;white-space:nowrap}
+.sh ul{gap:2.6cqw;margin-top:2.6cqw;font-size:1.3cqw}
+}
+@keyframes sh-tip{from{rotate:-7deg}to{rotate:-10deg}}
+@keyframes sh-pour{0%{left:52%;top:19%;opacity:0;rotate:0deg}8%{opacity:1}20%{left:48%;top:15.5%}42%{left:45.8%;top:24%}68%{left:45%;top:40%}92%{opacity:1}100%{left:45.3%;top:59%;opacity:0;rotate:340deg}}
+@media(prefers-reduced-motion:reduce){.sh *{animation:none!important}.sh .nh-fall{display:none}.sh-packet{rotate:-8deg}}
